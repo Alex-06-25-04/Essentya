@@ -1,0 +1,608 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Modifiche per centrare la ricerca e i link */
+.navbar-nav {
+    display: flex;
+    justify-content: center;
+    /* Centra gli item */
+    gap: 30px;
+    /* Distanza tra i link */
+    margin: 0 auto;
+    /* Centra la barra di navigazione */
+    margin-right: 33%;
+}
+
+.search-wrapper {
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    /* Imposta una larghezza massima se necessario */
+}
+
+.search-wrapper input {
+    border: 2px solid white;
+    width: 100%;
+    /* Occupa il 100% della larghezza del contenitore */
+    padding: 1rem 3rem;
+    /* Aggiungi padding per maggiore altezza e spazio interno */
+    border-radius: 30px;
+    margin-left: 10%;
+    /* Puoi anche rimuovere questo se non è necessario */
+    background: transparent;
+}
+
+.search-wrapper button {
+    position: absolute;
+    right: 11%;
+    /* Sposta il pulsante alla destra */
+    top: 67%;
+    transform: translateY(-50%);
+    /* Centra verticalmente */
+    border: none;
+    background: none;
+    color: gray;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.navbar .navbar-collapse {
+    display: flex;
+    justify-content: center;
+    /* Centra gli elementi all'interno della navbar */
+    width: 100%;
+}
+
+.search-large:hover {
+    filter: brightness(1.05);
+    transition: filter 0.3s ease;
+}
+
+.search-wrapper input {
+    border: 2px solid white;
+    width: calc(100% - 20%);
+    /* Occupa il 100% della larghezza meno il 20% per il margine */
+    padding-right: 3rem;
+    /* Spazio per il pulsante */
+    border-radius: 30px;
+    margin-left: 10%;
+    /* Se vuoi che abbia un po' di margine a sinistra */
+}
+
+.search-wrapper input:focus {
+    background: none;
+}
+
+
+.search-wrapper button:focus {
+    outline: none;
+}
+
+#cardsContainer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 20px !important;
+    justify-content: center;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Per una transizione fluida */
+    min-width: 300px;
+    flex-shrink: 0;
+}
+
+.card:hover {
+    transform: translateY(5px) rotateX(-15deg);
+    /* Solleva la card e la inclina un po' */
+    box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.3);
+    /* Aggiunge un'ombra per creare il 3D */
+
+}
+
+.card-img-top {
+    height: 200px;
+    /* Impostare un'altezza fissa per l'immagine della card */
+    object-fit: cover;
+    /* Mantiene l'immagine dentro il contenitore senza deformarla */
+}
+
+.contenitore {
+    width: 100%;
+}
+
+label {
+    font-size: 16px;
+    /* Cambia la dimensione del testo se necessario */
+    display: flex;
+    gap: 5px;
+    /* Distanza tra checkbox e testo */
+}
+
+nav {
+    background-image: url('https://cdn.pixabay.com/photo/2017/10/23/05/56/summer-2880261_1280.jpg');
+    background-size: cover;
+    background-position: center;
+    /* Centra l'immagine */
+    background-repeat: no-repeat;
+    /* Evita che l'immagine si ripeta */
+    background-attachment: fixed;
+    height: 400px;
+    background-color: rgba(255, 255, 255, 0.3);
+    /* Sfondo semi-trasparente */
+    backdrop-filter: blur(8px);
+    /* Applica la sfocatura */
+    -webkit-backdrop-filter: blur(8px);
+    /* Supporto per Safari */
+}
+
+nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.0);
+    /* overlay chiaro */
+    backdrop-filter: blur(6px);
+    z-index: 0;
+}
+
+h1 {
+    font-family: 'SCRIPT MT';
+}
+
+.navbar-brand {
+    font-family: 'Edwardian Script ITC';
+    font-size: 4.0rem;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 1.0);
+}
+
+.scrittura::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+    /* colore bianco semitrasparente */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    /* ombra sul testo del placeholder */
+}
+
+.scrittura:focus {
+    background: rgba(0, 0, 0, 0.5) !important;
+    /* sfondo nero trasparente */
+    color: #ffffff !important;
+    /* testo bianco */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8) !important;
+    /* ombra leggera */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    /* Aggiungi un'ombra bianca attorno */
+    outline: none;
+    /* Rimuove il bordo di default del focus */
+}
+
+.modal-body {
+    height: 500px;
+}
+
+.bi-eye {
+    border: none !important;
+}
+
+.navbar-nav {
+    color: rgba(255, 255, 255, 0.8);
+    /* colore bianco semitrasparente */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 1.0);
+    margin-left: 35% !important;
+    gap: 30px;
+}
+
+.scroll-container {
+    width: 100% !important;
+    display: flex;
+    overflow-x: auto;
+    /* Permette lo scroll orizzontale */
+    gap: 15px;
+    padding: 0 15px;
+    position: relative;
+}
+
+.password button {
+    position: absolute;
+    left: 87%;
+    /* Allinea il pulsante a sinistra */
+    top: 47%;
+    transform: translateY(-50%);
+    /* Centra il pulsante verticalmente */
+    border: none;
+    background: none;
+    padding: 0;
+    color: gray;
+    cursor: pointer;
+    font-size: 1.2rem;
+    /* Impostare una dimensione adeguata per l'icona */
+}
+
+.password button:hover {
+    background-color: lightgray;
+}
+
+.Account {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    width: 120px;
+    height: 38px;
+}
+
+.Account:hover {
+    background-color: white !important;
+    border-radius: 20px;
+}
+
+#BottoneIcona2 {
+    position: absolute;
+    left: 87%;
+    /* Allinea il pulsante a sinistra */
+    top: 100%;
+    margin-top: 183.5px;
+    transform: translateY(-50%);
+    /* Centra il pulsante verticalmente */
+    border: none;
+    background: none;
+    padding: 0;
+    color: gray;
+    cursor: pointer;
+    font-size: 1.2rem;
+    /* Impostare una dimensione adeguata per l'icona */
+}
+
+#BottoneIcona2:hover {
+    background-color: lightgray;
+}
+
+.titolo.sito {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 1.0);
+}
+
+.ms-auto {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0.5rem;
+}
+
+.nav-link {
+    border-radius: 15px;
+}
+
+.nav-link:hover {
+    border-radius: 15px;
+    background-color: rgba(152, 149, 149, 0.3);
+}
+
+.btn {
+    border-radius: 15px;
+}
+
+.btn-secondary:hover {
+    background-color: gray;
+}
+
+.fas {
+    color: white;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Imposta l'altezza minima per il main */
+    background: linear-gradient(135deg, #f8f9fa, #e9f5ff);
+    padding-bottom: 50px;
+    /* Distanza tra il contenuto e il footer */
+}
+
+footer {
+    padding: 10px 0;
+    width: 100%;
+    position: relative;
+    /* Posizione normale in fondo al contenuto */
+    bottom: 0;
+    left: 0;
+    background-color: #17a2b8;
+    /* Colore di sfondo del footer (puoi cambiare) */
+    z-index: 999;
+    text-align: center;
+}
+
+.carrello:hover {
+    background-color: #fff;
+}
+
+.cardPrice {
+    margin-left: 70% !important;
+}
+
+.social-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    gap: 15px;
+}
+
+.social-icons>a {
+    color: white;
+}
+
+.social-icons>a:hover {
+    color: #000;
+}
+
+.modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.mia-altezza {
+    height: 720px;
+}
+
+.nomeCognome {
+    gap: 5px;
+    width: 50vh;
+}
+
+.radio {
+    gap: 15px;
+}
+
+.man {
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    width: 90px;
+    height: 30px;
+}
+
+.woman {
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    width: 110px;
+    height: 30px;
+}
+
+.option {
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    width: 130px;
+    height: 30px;
+}
+
+/* MEDIA QUERY 1: Tablet e schermi medi */
+@media (max-width: 992px) {
+    .navbar-nav {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 0 auto;
+        font-size: 0.9rem;
+        gap: 15px;
+    }
+
+    .search-wrapper {
+        margin-bottom: 10px;
+        padding: 0 1rem;
+    }
+
+    .search-wrapper input {
+        margin-left: 0;
+        width: 90%;
+        font-size: 1rem;
+    }
+
+    .search-wrapper button {
+        right: 6%;
+        font-size: 1rem;
+    }
+
+    .titolo.sito {
+        font-size: 2.5rem;
+    }
+}
+
+/* MEDIA QUERY 2: Smartphone (max-width 768px) */
+@media (max-width: 768px) {
+    .CategoriA {
+        margin-right: 30px;
+    }
+
+    .navbar-nav {
+        flex-direction: row;
+        justify-content: center;
+        gap: 50px;
+        margin-right: 250px;
+        font-size: 0.7rem;
+    }
+
+    .Account {
+        font-size: 0.8rem;
+    }
+
+    .carrello {
+        font-size: 0.8rem;
+    }
+
+    .password button {
+        top: 61%;
+    }
+
+    #BottoneIcona2 {
+        top: 100%;
+        margin-top: 189px;
+    }
+
+    .custom {
+        font-size: 0.7rem;
+    }
+
+    .search-wrapper input {
+        margin-left: 110px;
+        width: 70%;
+        font-size: 0.9rem;
+    }
+
+    .search-wrapper button {
+        top: 66.4%;
+        right: 18%;
+        font-size: 0.9rem;
+    }
+
+    .navbar-brand {
+        font-size: 2.8rem;
+    }
+
+    .titolo.sito {
+        font-size: 2.6rem;
+        text-align: center;
+    }
+
+    .card {
+        min-width: 50%;
+    }
+}
+
+@media (max-width: 320px) {
+    .navbar-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+        font-size: 0.5rem;
+    }
+
+    .search-wrapper input {
+        font-size: 13px;
+        margin-left: 5% !important;
+        width: 90%;
+        padding: 0.6rem 2.2rem;
+    }
+
+    .destro {
+        margin-top: 50px !important;
+    }
+
+    .carrello {
+        font-size: 0.7rem;
+        border: 1px solid white;
+        color: #fff;
+    }
+
+    .password button {
+        left: 80%;
+    }
+
+    #BottoneIcona2 {
+        left: 80%;
+    }
+
+    .Account {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.7rem;
+        border: 1px solid #fff;
+        width: 90px;
+        height: 30px;
+        color: #fff;
+    }
+
+    .search-wrapper button {
+        right: 12%;
+        top: 66%;
+        font-size: 0.9rem;
+    }
+
+    .titolo.sito {
+        font-size: 2.2rem !important;
+        margin-top: 70px;
+        text-align: center;
+    }
+
+    .card {
+        min-width: 25%;
+    }
+
+    .navbar-brand {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .password button {
+        top: 61.4% !important;
+    }
+
+    #BottoneIcona2 {
+        top: 100% !important;
+        margin-top: 188px !important;
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+    .password button {
+        top: 61% !important;
+    }
+
+    #BottoneIcona2 {
+        top: 100% !important;
+        margin-top: 189px !important;
+    }
+}
+
+@media (min-width: 1441px) {
+    .password button {
+        top: 46.5%;
+    }
+
+    #BottoneIcona2 {
+        top: 72% !important;
+    }
+}
+
+.bi-trash {
+    margin-left: 300px;
+    font-size: 20px;
+}
+
+.bi-trash2 {
+    margin-left: 300px;
+    display: none;
+    /* Nascondi inizialmente l'icona del cestino aperto */
+    transition: all 0.3s ease;
+    /* Aggiungi una transizione per una comparsa più fluida */
+    font-size: 20px;
+}
+
+.rimuoviDalCarrello:hover .bi-trash {
+    display: none;
+    /* Nascondi l'icona del cestino chiuso al passaggio del mouse */
+}
+
+.rimuoviDalCarrello:hover .bi-trash2 {
+    display: inline;
+    /* Mostra l'icona del cestino aperto durante l'hover */
+    transition: all 0.3s ease;
+    /* Rendilo fluido quando appare */
+}

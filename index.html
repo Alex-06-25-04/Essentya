@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple web page example.">
+  <meta name="keywords" content="HTML, CSS, JavaScript, jQuery, categories, products, API">
+  <meta name="author" content="Alessandro Mattera">
+  <title>Essentya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.21.1/dist/bootstrap-table.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./style/style.css">
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light position-relative">
+      <a class="navbar-brand position-absolute top-0 start-0 text-white p-2" href="#" id="Home"
+        title="Home Page">Essentya</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div class="search-wrapper my-2 my-lg-0">
+          <form class="form-inline" id="searchForm">
+            <div class="w-100 text-center text-white mt-3 p-2">
+              <h1 class="titolo sito text-center">"The Art of Essential Things"</h1>
+            </div>
+            <input class="form-control mr-sm-2 search-large mt-5 scrittura" type="search"
+              placeholder="Search products, categories.." aria-label="Search" id="barra">
+            <button type="submit" aria-label="Cerca"><i class="fas fa-search"></i></button>
+            <ul class="navbar-nav mr-auto ms-5 mt-4">
+              <li class="nav-item active">
+                <a class="nav-link text-light" href="#" id="homeLink" title="Home">Home <span
+                    class="sr-only">(current)</span></a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-light" href="#" title="Link">Link</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-light" href="#" id="navbarDropdown" role="button"
+                  data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Menu">
+                  Menu
+                </a>
+                <ul class="dropdown-menu custom" aria-labelledby="navbarDropdown">
+                  <li><a class="dropdown-item" href="#" id="contactLink">Customere Care</a></li>
+                  <li>
+                    <hr class="dropdown-divider">
+                  </li>
+                  <li><a class="dropdown-item" href="#">Another action</a></li>
+                </ul>
+              </li>
+            </ul>
+          </form>
+        </div>
+
+        <!-- Sezione destra navbar -->
+        <div class="position-absolute top-0 end-0 d-flex align-items-center me-3 mt-3 p-2 destro">
+
+          <!-- Pulsante carrello -->
+          <button class="btn me-3 carrello" data-bs-toggle="modal" data-bs-target="#carrelloModal" title="Cart"><i
+              class="bi bi-cart"></i>Cart</button>
+
+          <!-- Prima del login: menu Account -->
+          <div class="nav-item dropdown" id="menuAccount">
+            <a class="nav-link dropdown-toggle Account" href="#" id="navbarAccount" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false" title="Account">
+              <i class="bi bi-person-circle"></i> Account
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarAccount">
+              <li>
+                <h6 class="dropdown-header ms-3">Menu Section</h6>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#loginModal">Log
+                  In</button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Dopo login: menu utente -->
+          <div class="nav-item dropdown d-none" id="menuUtente">
+            <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="bi bi-person-circle"></i> <span id="userNameNav">Utente</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+              <li><a class="dropdown-item" href="#" id="logoutBtn">Log Out</a></li>
+            </ul>
+          </div>
+        </div>
+    </nav>
+  </header>
+  <main>
+    <div class="homeContent">
+      <div class="container">
+        <div class="row justify-content-center" style="width:80%;" id="cardsContainer"></div>
+      </div>
+      <div id="risultatoRicerca">
+
+      </div>
+
+      <!-- Modale per il carrello -->
+      <div class="modal fade" id="carrelloModal" tabindex="-1" aria-labelledby="carrelloModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+
+            <!-- HEADER -->
+            <div class="modal-header bg-warning">
+              <h5 class="modal-title" id="carrelloModalLabel">Your cart</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+            </div>
+
+            <!-- BODY -->
+            <div class="modal-body">
+              <div class="step step-1" id="contenutoCarrello">
+                <p>Your cart is empty.</p>
+              </div>
+              <div class="step step-2 d-none" id="riepilogoOrdine">
+                <h5>Order summary</h5>
+                <div id="riepilogoProdotti"></div>
+              </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="modal-footer">
+              <div class="step step-1">
+                <button type="button" class="btn btn-success" id="vaiAConferma">Proceed to checkout</button>
+              </div>
+              <div class="step step-2 d-none">
+                <button type="button" class="btn btn-secondary" id="tornaIndietro">Back</button>
+                <button type="button" class="btn btn-primary" id="confermaOrdine">Confirm Order</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modale per il log In -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header text-center bg-gray text-black">
+            <h5 class="modal-title" id="loginModalLabel">Log in to your account</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+          </div>
+          <div class="modal-body">
+            <form id="loginForm">
+              <div class="mb-3 mt-4 p-3">
+                <label for="emailInput" class="form-label">E-mail</label>
+                <input type="email" class="form-control rounded-3" id="emailInput" placeholder="example@email.com"
+                  required>
+              </div>
+              <div class="password mb-3 mt-4 p-3">
+                <label for="passwordInput" class="form-label">Password</label>
+                <input type="password" class="form-control rounded-3" id="passwordInput" placeholder="Password"
+                  required>
+                <button class="btn btn-outline-secondary bi bi-eye" type="button" id="BottoneIcona"
+                  aria-label="Mostra/Nascondi password"></button>
+                <div id="passwordError" class="text-danger d-none">Password must be at least 8 characters long.</div>
+              </div>
+              <button type="submit" class="btn btn-secondary" style="margin-left: 195px; margin-top: 40px">Log
+                In</button>
+              <div class="separator d-flex align-items-center my-3">
+                <hr class="flex-grow-1">
+                <span class="mx-2 text-muted">o</span>
+                <hr class="flex-grow-1">
+              </div>
+
+              <!-- Pulsante Sign Up -->
+              <button type="button" class="btn btn-primary" id="apriSignUp" style="margin-left: 190px;">Sign Up</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Modale per il Sign Up -->
+    <div class="modal fade" id="SignModal" tabindex="-1" aria-labelledby="signModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered ">
+        <div class="modal-content mia-altezza">
+
+          <div class="modal-header text-center bg-gray text-black">
+            <h5 class="modal-title text-center" id="SignModalLabel">Create a free account</h5>
+
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+          </div>
+          <div class="modal-body">
+            <form id="Form2">
+              <div class="mb-3 mt-4 p-3 d-flex nomeCognome">
+                <label for="namelInput" class="form-label"></label>
+                <input type="text" class="form-control rounded-3" id="namelInput" placeholder="Name" required>
+                <label for="surnamelInput" class="form-label"></label>
+                <input type="text" class="form-control rounded-3" id="surnamelInput" placeholder="Surname" required>
+              </div>
+              <div class="mb-3 mt-4 p-3">
+                <label for="dateBirth" class="form-label" style="color: gray;">Date of birth</label>
+                <input type="date" class="form-control rounded-2" id="dateBirth" placeholder="" required>
+              </div>
+              <div class="mb-3 mt-4 p-3">
+                <label for="email" class="form-label" style="color: gray;">E-mail</label>
+                <input type="email" class="form-control rounded-3" id="email" placeholder="example@email.com" required>
+              </div>
+              <div class="password mb-3 mt-4 p-3">
+                <label class="form-label" style="color: gray;">Type</label>
+                <div class="radio d-flex">
+                  <div class="man">
+                    <span class="m-3">Man</span><input type="radio" name="genere" value="maschio"></option>
+                  </div>
+                  <div class="woman">
+                    <span class="m-2">Woman</span> <input type="radio" name="genere" value="femmina"></option>
+                  </div>
+                  <div class="option">
+                    <span class="m-2">Non-binary </span><input type="radio" name="genere" value="opzione"></option>
+                  </div>
+                </div>
+              </div>
+              <div class="password mb-3 mt-4 p-3">
+                <label for="passwordInput" class="form-label" style="color: gray;">Password</label>
+                <input type="password" class="form-control rounded-3" id="password" placeholder="Password" required>
+                <button class="btn btn-outline-secondary bi bi-eye" type="button" id="BottoneIcona2"
+                  aria-label="Mostra/Nascondi password"></button>
+                <div id="Error" class="text-danger d-none">Password must be at least 8 characters long.</div>
+              </div>
+              <button type="submit" class="btn btn-secondary" style="margin-left: 190px; margin-top: 2px">Sign
+                In</button>
+              <br>
+              <div class="link text-center mt-4">
+                <a href="#" id="tornaAlLogin">Already have an account?</a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ContenutiCustomereCare" class="d-none">
+      <table class="table table-warning table-hover mt-4" id="tablejQuery"></table>
+      <div id="buttonContainer" class="mt-3"></div>
+    </div>
+    <!-- Modale per la Table -->
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="infoModalLabel">Informazioni</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Contenuto dinamico -->
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Chiudi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="text-black py-4 bg-info">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <address>
+            <strong>Contact us at:</strong>
+            <div class="social-icons">
+              <a href="https://wa.me/393792287353" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a href="https://www.facebook.com/login/?privacy_mutation_token=eyJ0eXBlIjowLCJjcmVhdGlvbl90aW1lIjoxNzQ1ODQ2Njg4LCJjYWxsc2l0ZV9pZCI6MzQzNjE1NzkwMjAxNjQ0fQ%3D%3D&cuid=AYj1SBMCgXA6iQwUgF48AQftZUVkRHCRNPAW-J5fA5_7rhD8nEHvqInYiJLynwJBF0f7xg-p-cFgonY3u8OP9xmLx9XMXF6HUGSeuKCBLE3A5I3SCwor7iPMxT_NZDE3bmfLIf1gH7n4rZkVFCgoF1--wI0afLZ6So-IfHMAibtzvQ&next"
+                target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/matteraalessandro04/" target="_blank" title="Instagram"><i
+                  class="fab fa-instagram"></i></a>
+            </div>
+            <p>Essentya, Inc.</p>
+            <p>Suite 100, Casamicciola Terme, Ischia(Na), 80074</p>
+            <p>Phone: <a href="tel:+1234567890" class="text-white">+1 234 567 890</a></p>
+            <p>Email: <a href="mailto:support@company.com" class="text-white">support@company.com</a></p>
+          </address>
+
+        </div>
+
+        <div class="col-md-6 text-md-end">
+          <p>&copy; 2025 Essentya. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/bootstrap-table@1.21.1/dist/bootstrap-table.min.js"></script>
+  <script src="./script/script.js" defer type="module"></script>
+</body>
+
+</html>

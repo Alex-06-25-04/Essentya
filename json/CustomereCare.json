@@ -1,0 +1,72 @@
+[
+    {
+        "id": 1,
+        "name": "Alessio",
+        "age": 25,
+        "email": "alessio@gmail.com",
+        "telefon": 78940293
+    },
+    {
+        "id": 2,
+        "name": "Marco",
+        "age": 28,
+        "email": "marco@gmail.com",
+        "telefon": 98940293
+    },
+    {
+        "id": 3,
+        "name": "Luca",
+        "age": 20,
+        "email": "luca@gmail.com",
+        "telefon": 78946793
+    },
+    {
+        "id": 4,
+        "name": "Rosa",
+        "age": 23,
+        "email": "rosa@outlook.it",
+        "telefon": 98930283
+    },
+    {
+        "id": 5,
+        "name": "Claudia",
+        "age": 28,
+        "email": "claudia@libero.it",
+        "telefon": 19940293
+    },
+    {
+        "id": 6,
+        "name": "Alessandro",
+        "age": 30,
+        "email": "alessandro@gmail.com",
+        "telefon": 79940597
+    },
+    {
+        "id": 7,
+        "name": "Rita",
+        "age": 27,
+        "email": "rita@outlook.it",
+        "telefon": 79440586
+    },
+    {
+        "id": 8,
+        "name": "Laura",
+        "age": 20,
+        "email": "laura@libero.it",
+        "telefon": 26947293
+    },
+    {
+        "id": 9,
+        "name": "Tom",
+        "age": 25,
+        "email": "tom@outlook.it",
+        "telefon": 48950893
+    },
+    {
+        "id": 10,
+        "name": "Serena",
+        "age": 35,
+        "email": "serena@libero.it",
+        "telefon": 58990695
+    }
+]

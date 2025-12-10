@@ -1,0 +1,25 @@
+text
+// filepath: c:\xampp\htdocs\corso\ProjectWork\.gitignore
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Node (se si aggiungono tool)
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Build
+dist/
+build/
+
+# Editor/IDE
+.vscode/
+.idea/
+
+# Log e ambienti
+*.log
+.env
+
+# OS specific
+desktop.ini
